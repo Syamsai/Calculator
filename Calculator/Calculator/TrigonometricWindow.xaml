@@ -1,0 +1,291 @@
+﻿<Window x:Class="Calculator.TrigonometricWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Calculator"
+        mc:Ignorable="d"
+        Background="#373737"
+        ResizeMode="NoResize"
+        Closing="Window_Closing"
+        WindowStartupLocation="CenterScreen"
+        Title="Calculator - Trigonometry" Height="420" Width="450" Icon="Images/Calculator.png">
+    
+    <Window.Resources>
+        <Style TargetType="{x:Type Button}" x:Key="Hover">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Opacity" Value="0.7"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style TargetType="{x:Type Button}" x:Key="GrayHover">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#404040"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="Button" x:Key="BackgroundVeryDark" BasedOn="{StaticResource GrayHover}">
+            <Setter Property="Background" Value="#373737"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="Thin"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+        <Style TargetType="Button" x:Key="BackgroundLight" BasedOn="{StaticResource Hover}">
+            <Setter Property="Background" Value="Gray"/>
+            <Setter Property="Foreground" Value="WhiteSmoke"/>
+            <Setter Property="BorderThickness" Value="0.5"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Thin"/>
+        </Style>
+        <Style TargetType="Button" x:Key="BackgroundDark" BasedOn="{StaticResource Hover}">
+            <Setter Property="Background" Value="#575757"/>
+            <Setter Property="Foreground" Value="WhiteSmoke"/>
+            <Setter Property="BorderThickness" Value="0.5"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Thin"/>
+        </Style>
+        <Style TargetType="Button" x:Key="BackgroundOrange" BasedOn="{StaticResource Hover}">
+            <Setter Property="Background" Value="Orange"/>
+            <Setter Property="Foreground" Value="WhiteSmoke"/>
+            <Setter Property="BorderThickness" Value="0.5"/>
+            <Setter Property="FontSize" Value="25"/>
+            <Setter Property="FontWeight" Value="Thin"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="0.2*"/>
+        </Grid.RowDefinitions>
+
+        <Button x:Name="Mode" Grid.Row="2" Style="{StaticResource BackgroundDark}"
+                Click="Mode_Click">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Change Mode to 'Programmer'" Padding="1"/>
+                <Image Source="/Images/changeIcon.png" Width="20" Height="20"/>
+            </StackPanel>
+        </Button>
+
+        <StackPanel x:Name="ResultContiner" Grid.Row="0">
+            <TextBox x:Name="OutputScreen" Height="120" Background="#373737" Foreground="WhiteSmoke"
+                     FontSize="58" FontWeight="Thin" Text="{Binding Path=Output}"
+                     BorderThickness="0" Focusable="False"
+                     VerticalContentAlignment="Bottom"
+                     TextAlignment="Right"></TextBox>
+        </StackPanel>
+
+        <DockPanel x:Name="OperationsContainer" Grid.Row="1">
+
+            <Grid x:Name="NumbersAndFunctionsGrid" DockPanel.Dock="Bottom">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Button x:Name="LeftBracket" Grid.Column="0" Grid.Row="0"  Content="(" 
+                        Style="{StaticResource BackgroundDark}"
+                        />
+                <Button x:Name="RightBracket" Grid.Column="1" Grid.Row="0"  Content=")"
+                        Style="{StaticResource BackgroundDark}"
+                        />
+                <Button x:Name="Icon" IsEnabled="False" Grid.Column="2" Grid.Row="0" 
+                        Style="{StaticResource BackgroundDark}"
+                        Background="#494949">
+                    <Image Source="/Images/trigonometry.png" Width="24" Height="24"/>
+                </Button>
+
+                <Button x:Name="Sin" Grid.Column="0" Grid.Row="1"  Content="sin"
+                        Style="{StaticResource BackgroundDark}"
+                        Command="{Binding Path=TrigonometricFunctionCommand}"
+                        CommandParameter="sin"/>
+                <Button x:Name="Cos" Grid.Column="1" Grid.Row="1"  Content="cos"
+                        Style="{StaticResource BackgroundDark}"
+                        Command="{Binding Path=TrigonometricFunctionCommand}"
+                        CommandParameter="cos"/>
+                <Button x:Name="Tan" Grid.Column="2" Grid.Row="1"  Content="tan"
+                        Style="{StaticResource BackgroundDark}"
+                        Command="{Binding Path=TrigonometricFunctionCommand}"
+                        CommandParameter="tan"/>
+
+                <Button x:Name="Cosec" Grid.Column="0" Grid.Row="2"  Content="cosec"
+                        Style="{StaticResource BackgroundDark}"
+                        Command="{Binding Path=TrigonometricFunctionCommand}"
+                        CommandParameter="cosec"/>
+                <Button x:Name="Sec" Grid.Column="1" Grid.Row="2"  Content="sec"
+                        Style="{StaticResource BackgroundDark}"
+                        Command="{Binding Path=TrigonometricFunctionCommand}"
+                        CommandParameter="sec"/>
+                <Button x:Name="Cot" Grid.Column="2" Grid.Row="2"  Content="cot"
+                        Style="{StaticResource BackgroundDark}"
+                        Command="{Binding Path=TrigonometricFunctionCommand}"
+                        CommandParameter="cot"/>
+
+                <Button x:Name="Sinh" Grid.Column="0" Grid.Row="3"  Content="sinh"
+                        Style="{StaticResource BackgroundDark}"
+                        Command="{Binding Path=TrigonometricFunctionCommand}"
+                        CommandParameter="sinh"/>
+                <Button x:Name="Cosh" Grid.Column="1" Grid.Row="3"  Content="cosh"
+                        Style="{StaticResource BackgroundDark}"
+                        Command="{Binding Path=TrigonometricFunctionCommand}"
+                        CommandParameter="cosh"/>
+                <Button x:Name="Tanh" Grid.Column="2" Grid.Row="3"  Content="tanh"
+                        Style="{StaticResource BackgroundDark}"
+                        Command="{Binding Path=TrigonometricFunctionCommand}"
+                        CommandParameter="tanh"/>
+
+                <Button x:Name="Cosech" Grid.Column="0" Grid.Row="4"  Content="cosech"
+                        Style="{StaticResource BackgroundDark}"
+                        Command="{Binding Path=TrigonometricFunctionCommand}"
+                        CommandParameter="cosech"/>
+                <Button x:Name="Sech" Grid.Column="1" Grid.Row="4"  Content="sech"
+                        Style="{StaticResource BackgroundDark}"
+                        Command="{Binding Path=TrigonometricFunctionCommand}"
+                        CommandParameter="sech"/>
+                <Button x:Name="Coth" Grid.Column="2" Grid.Row="4"  Content="coth"
+                        Style="{StaticResource BackgroundDark}"
+                        Command="{Binding Path=TrigonometricFunctionCommand}"
+                        CommandParameter="coth"/>
+
+                <Button x:Name="AllClear" Grid.Column="3" Grid.Row="0" Content="AC"
+                        Style="{StaticResource BackgroundDark}"
+                        Command="{Binding Path=AllClearKeyPressedCommand}"
+                        />
+                <Button x:Name="Clear" Grid.Column="4" Grid.Row="0"  Content="C"
+                        Style="{StaticResource BackgroundDark}"
+                        Command="{Binding Path=ClearKeyPressedCommand}"/>
+                <Button x:Name="Sign" Grid.Column="5" Grid.Row="0" Style="{StaticResource BackgroundOrange}"
+                        Command="{Binding Path=ToggleSignCommand}"
+                        CommandParameter="-">
+                    <Image Source="/Images/plusOrminus.png" Width="25" Height="15" />
+                </Button>
+
+                <Button x:Name="Nine" Grid.Column="5" Grid.Row="1"  Content="9"
+                        Style="{StaticResource BackgroundLight}"
+                         Command="{Binding Path=NumericKeyPressedCommand}"
+                        CommandParameter="9"/>
+                <Button x:Name="Eight" Grid.Column="4" Grid.Row="1"  Content="8"
+                        Style="{StaticResource BackgroundLight}"
+                         Command="{Binding Path=NumericKeyPressedCommand}"
+                        CommandParameter="8"/>
+                <Button x:Name="Seven" Grid.Column="3" Grid.Row="1"  Content="7"
+                        Style="{StaticResource BackgroundLight}"
+                         Command="{Binding Path=NumericKeyPressedCommand}"
+                        CommandParameter="7"/>
+
+
+                <Button x:Name="Six" Grid.Column="5" Grid.Row="2" Content="6" 
+                        Style="{StaticResource BackgroundLight}"
+                         Command="{Binding Path=NumericKeyPressedCommand}"
+                        CommandParameter="6"/>
+                <Button x:Name="Five" Grid.Column="4" Grid.Row="2" Content="5"
+                        Style="{StaticResource BackgroundLight}"
+                         Command="{Binding Path=NumericKeyPressedCommand}"
+                        CommandParameter="5"/>
+                <Button x:Name="Four" Grid.Column="3" Grid.Row="2" Content="4"
+                        Style="{StaticResource BackgroundLight}"
+                         Command="{Binding Path=NumericKeyPressedCommand}"
+                        CommandParameter="4"/>
+
+
+                <Button x:Name="Three" Grid.Column="5" Grid.Row="3" Content="3"
+                        Style="{StaticResource BackgroundLight}"
+                        Command="{Binding Path=NumericKeyPressedCommand}"
+                        CommandParameter="3"/>
+                <Button x:Name="Two" Grid.Column="4" Grid.Row="3" Content="2"
+                        Style="{StaticResource BackgroundLight}"
+                        Command="{Binding Path=NumericKeyPressedCommand}"
+                        CommandParameter="2"/>
+                <Button x:Name="One" Grid.Column="3" Grid.Row="3" Content="1"
+                        Style="{StaticResource BackgroundLight}"
+                        Command="{Binding Path=NumericKeyPressedCommand}"
+                        CommandParameter="1"
+                        />
+
+                <Button x:Name="Zero" Grid.Column="3" Grid.Row="4" Grid.ColumnSpan="2" Content="0"
+                        Style="{StaticResource BackgroundLight}"
+                         Command="{Binding Path=NumericKeyPressedCommand}"
+                        CommandParameter="0"/>
+                <Button x:Name="Period" Grid.Column="5" Grid.Row="4" Content="."
+                        Style="{StaticResource BackgroundLight}"
+                        Command="{Binding Path=AddDecimalCommand}"
+                        CommandParameter="."/>
+
+                <Button x:Name="Addition" Grid.Column="6" Grid.Row="3"
+                        Style="{StaticResource BackgroundOrange}"
+                        Command="{Binding Path=ArithmeticCommand}"
+                        CommandParameter="add">
+                    <Image Source="/Images/plus.png" Width="25" Height="15"/>
+                </Button>
+                <Button x:Name="Subtraction" Grid.Column="6" Grid.Row="2"
+                        Style="{StaticResource BackgroundOrange}"
+                        Command="{Binding Path=ArithmeticCommand}"
+                        CommandParameter="subtract">
+                    <Image Source="/Images/subtract.png" Width="25" Height="15"/>
+                </Button>
+                <Button x:Name="Multiplication" Grid.Column="6" Grid.Row="1"
+                        Style="{StaticResource BackgroundOrange}"
+                        Command="{Binding Path=ArithmeticCommand}"
+                        CommandParameter="multiply">
+                    <Image Source="/Images/multiply.png" Width="25" Height="15"/>
+                </Button>
+                <Button x:Name="Divison" Grid.Column="6" Grid.Row="0" 
+                        Style="{StaticResource BackgroundOrange}"
+                        Command="{Binding Path=ArithmeticCommand}"
+                        CommandParameter="divide">
+                    <Image Source="/Images/divide.png" Width="25" Height="15"/>
+                </Button>
+                <Button x:Name="EqualTo" Grid.Column="6" Grid.Row="4"
+                        Style="{StaticResource BackgroundOrange}"
+                        Command="{Binding Path=ShowResultCommand}"
+                        CommandParameter="result">
+                    <Image Source="/Images/equal.png" Width="25" Height="15"/>
+                </Button>
+
+            </Grid>
+        </DockPanel>
+    </Grid>
+</Window>

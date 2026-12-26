@@ -1,0 +1,5 @@
+H:\Calculator\Calculator.Services.Core\bin\Release\Calculator.Services.Core.dll
+H:\Calculator\Calculator.Services.Core\bin\Release\Calculator.Services.Core.pdb
+H:\Calculator\Calculator.Services.Core\obj\Release\Calculator.Services.Core.csproj.CoreCompileInputs.cache
+H:\Calculator\Calculator.Services.Core\obj\Release\Calculator.Services.Core.dll
+H:\Calculator\Calculator.Services.Core\obj\Release\Calculator.Services.Core.pdb

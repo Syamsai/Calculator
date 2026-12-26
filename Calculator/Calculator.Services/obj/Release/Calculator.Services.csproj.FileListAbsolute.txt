@@ -1,0 +1,9 @@
+H:\Calculator\Calculator.Services\bin\Release\Calculator.Services.dll
+H:\Calculator\Calculator.Services\bin\Release\Calculator.Services.pdb
+H:\Calculator\Calculator.Services\bin\Release\Calculator.Services.Core.dll
+H:\Calculator\Calculator.Services\bin\Release\Calculator.Services.Core.pdb
+H:\Calculator\Calculator.Services\obj\Release\Calculator.Services.csprojAssemblyReference.cache
+H:\Calculator\Calculator.Services\obj\Release\Calculator.Services.csproj.CoreCompileInputs.cache
+H:\Calculator\Calculator.Services\obj\Release\Calculator.Services.csproj.CopyComplete
+H:\Calculator\Calculator.Services\obj\Release\Calculator.Services.dll
+H:\Calculator\Calculator.Services\obj\Release\Calculator.Services.pdb
